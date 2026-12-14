@@ -46,7 +46,6 @@ code {
   --rs-accent-line: rgba(247, 76, 0, 0.26);
   --rs-on-accent: #17181b;
   --rs-editor-bg: #15171c;
-  --rs-editor-surface: #1c1f26;
   --rs-editor-ink: #e9e7e2;
   --rs-editor-muted: #a3a6b0;
   --rs-editor-line: #2c303a;
@@ -87,7 +86,6 @@ code {
   --rs-accent-line: rgba(255, 101, 36, 0.32);
   --rs-on-accent: #101114;
   --rs-editor-bg: #0b0c10;
-  --rs-editor-surface: #14161b;
   --rs-editor-ink: #e9e7e2;
   --rs-editor-muted: #a3a6b0;
   --rs-editor-line: #262a33;
