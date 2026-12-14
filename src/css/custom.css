@@ -42,8 +42,6 @@ code {
   --rs-accent: #f74c00;
   --rs-accent-hover: #ff5f1a;
   --rs-accent-text: #b83a00;
-  --rs-accent-soft: rgba(247, 76, 0, 0.1);
-  --rs-accent-line: rgba(247, 76, 0, 0.26);
   --rs-on-accent: #17181b;
   --rs-editor-bg: #15171c;
   --rs-editor-ink: #e9e7e2;
@@ -82,8 +80,6 @@ code {
   --rs-accent: #ff6524;
   --rs-accent-hover: #ff7a3f;
   --rs-accent-text: #ff7a3f;
-  --rs-accent-soft: rgba(255, 101, 36, 0.14);
-  --rs-accent-line: rgba(255, 101, 36, 0.32);
   --rs-on-accent: #101114;
   --rs-editor-bg: #0b0c10;
   --rs-editor-ink: #e9e7e2;
