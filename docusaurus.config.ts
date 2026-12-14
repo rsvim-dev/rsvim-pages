@@ -76,6 +76,25 @@ const config: Config = {
     ],
   ],
 
+  headTags: [
+    {
+      tagName: "meta",
+      attributes: {
+        name: "theme-color",
+        content: "#f5f4ef",
+        media: "(prefers-color-scheme: light)",
+      },
+    },
+    {
+      tagName: "meta",
+      attributes: {
+        name: "theme-color",
+        content: "#101114",
+        media: "(prefers-color-scheme: dark)",
+      },
+    },
+  ],
+
   themeConfig: {
     // Replace with your project's social card
     image:

@@ -1,21 +1,219 @@
-/**
- * CSS files with the .module.css suffix will be treated as CSS modules
- * and scoped locally.
- */
-
-.heroBanner {
-  padding: 4rem 0;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
+.page {
+  overflow: clip;
+  background: var(--rs-bg);
+  color: var(--rs-ink);
 }
 
-@media screen and (max-width: 996px) {
-  .heroBanner {
-    padding: 2rem;
+.hero {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(2.5rem, 4vw, 3.5rem) 0 clamp(2.75rem, 4.5vw, 4rem);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(to right, var(--rs-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--rs-grid) 1px, transparent 1px);
+  background-size: 46px 46px;
+  mask-image: linear-gradient(to bottom, black, transparent 86%);
+  -webkit-mask-image: linear-gradient(to bottom, black, transparent 86%);
+  pointer-events: none;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(2.5rem, 4.8vw, 4.75rem);
+  align-items: center;
+}
+
+.heroCopy {
+  min-width: 0;
+  max-width: 35rem;
+}
+
+.brandMark {
+  width: clamp(192px, 18vw, 232px);
+  margin-bottom: clamp(1.2rem, 2vw, 1.75rem);
+}
+
+.brandMark svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.title {
+  margin: 0 0 1.2rem;
+  color: var(--rs-ink);
+  font-size: clamp(2.35rem, 1.65rem + 2.6vw, 3.9rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 33rem;
+  margin: 0 0 1.85rem;
+  color: var(--rs-muted);
+  font-size: clamp(1.02rem, 0.96rem + 0.24vw, 1.15rem);
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-bottom: 2rem;
+}
+
+.primaryAction,
+.secondaryAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 1.35rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 0.97rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition:
+    transform 180ms var(--rs-ease),
+    background-color 180ms var(--rs-ease),
+    border-color 180ms var(--rs-ease),
+    color 180ms var(--rs-ease);
+}
+
+.primaryAction {
+  background: var(--rs-accent);
+  color: var(--rs-on-accent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 1px 2px rgba(23, 24, 27, 0.12);
+}
+
+.secondaryAction {
+  border-color: var(--rs-line-strong);
+  background: var(--rs-surface);
+  color: var(--rs-ink);
+  box-shadow: var(--rs-shadow-card);
+}
+
+.primaryAction:active,
+.secondaryAction:active {
+  transform: translateY(1px);
+}
+
+.primaryAction:focus-visible,
+.secondaryAction:focus-visible {
+  outline: 2px solid var(--rs-accent-text);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .primaryAction:hover {
+    background: var(--rs-accent-hover);
+    color: var(--rs-on-accent);
+    transform: translateY(-1px);
+  }
+
+  .secondaryAction:hover {
+    border-color: var(--rs-ink);
+    background: var(--rs-surface-2);
+    color: var(--rs-ink);
+    transform: translateY(-1px);
   }
 }
 
-.buttons {
-  gap: 1em;
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem 1.75rem;
+  max-width: 34rem;
+  margin: 0;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid var(--rs-line);
+}
+
+.fact {
+  min-width: 0;
+}
+
+.fact dt {
+  margin: 0 0 0.2rem;
+  color: var(--rs-muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.fact dd {
+  margin: 0;
+  color: var(--rs-ink);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.heroVisual {
+  position: relative;
+  min-width: 0;
+}
+
+@media (max-width: 996px) {
+  .heroGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.75rem;
+  }
+
+  .heroCopy {
+    max-width: 40rem;
+  }
+
+  .heroVisual {
+    max-width: 720px;
+  }
+
+  .brandMark {
+    width: 210px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding: 2.25rem 0 3rem;
+  }
+
+  .title {
+    font-size: clamp(2.2rem, 1.6rem + 2.8vw, 2.9rem);
+  }
+
+  .actions {
+    width: 100%;
+  }
+
+  .primaryAction,
+  .secondaryAction {
+    flex: 1 1 9rem;
+  }
+
+  .facts {
+    gap: 0.9rem 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primaryAction,
+  .secondaryAction {
+    transition: none;
+  }
 }
