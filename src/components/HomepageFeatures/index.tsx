@@ -52,7 +52,7 @@ export default function HomepageFeatures(): JSX.Element {
     <section className={styles.features}>
       <div className="container">
         <div className="row">
-          <div className="col col--1"></div>
+          <div className="col col--2"></div>
           {FeatureList.map((props, idx) => (
             <Feature key={idx} {...props} />
           ))}

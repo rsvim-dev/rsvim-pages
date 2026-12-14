@@ -4,39 +4,37 @@ sidebar_position: 1
 
 # Introduction
 
-For most general script programming languages such as [python](https://www.python.org/), builtin types/classes/functions (e.g. [`len`](https://docs.python.org/3/library/functions.html#len)) and standard library (e.g. [`datetime`](https://docs.python.org/3/library/datetime.html#module-datetime)) are shipped with interpreters. JavaScript runtime plays a similar role, the difference is that the js language is defined by [ECMA-262](https://ecma-international.org/publications-and-standards/standards/ecma-262/) standard and implemented by js engine such as [QuickJS](https://github.com/quickjs-ng/quickjs/), while js runtime provides a standard library, schedules async tasks and fills in many other gaps. The standard library mainly includes:
+Most general-purpose scripting languages, such as [Python](https://www.python.org/), ship built-in types, classes, functions (for example, [`len`](https://docs.python.org/3/library/functions.html#len)), and a standard library (for example, [`datetime`](https://docs.python.org/3/library/datetime.html#module-datetime)) with their interpreters. JavaScript runtimes play a similar role. The JavaScript language is defined by the [ECMA-262](https://ecma-international.org/publications-and-standards/standards/ecma-262/) standard and implemented by engines such as [QuickJS](https://github.com/quickjs-ng/quickjs/). A JavaScript runtime adds host-provided APIs, schedules asynchronous tasks, and fills in other gaps. The host-provided APIs mainly include:
 
-- [Web APIs](https://developer.mozilla.org/en-US/docs/Web/API): Most popular javascript-based runtimes share a compatible implementations today.
-- Specific APIs: Different runtimes provide their own specific APIs, i.e. browsers such Chrome/Firefox provide the [`document`](https://developer.mozilla.org/en-US/docs/Web/API/Document) DOM tree APIs, server-side runtimes such as node/deno provide their own APIs to manage the operating systems.
+- [Web Platform APIs](https://developer.mozilla.org/en-US/docs/Web/API): APIs standardized for the web platform and exposed on `globalThis` by many JavaScript runtimes.
+- Runtime-specific APIs: APIs provided by a particular runtime. For example, browsers such as Chrome and Firefox provide the [`document`](https://developer.mozilla.org/en-US/docs/Web/API/Document) DOM API, while server-side runtimes such as Node.js and Deno provide operating-system APIs.
 
-This chapter references all the APIs provided by the Rsvim editor.
+This chapter documents the APIs provided by the Rsvim editor.
 
 ## 1. ECMAScript Standard Built-in APIs
 
-ECMAScript's standard built-in APIs are defined by [ECMA-262](https://ecma-international.org/publications-and-standards/standards/ecma-262/), natively implemented by the QuickJS engine embedded in Rsvim. These APIs are "global objects" that are available without `import` any additional modules. For example [`globalThis`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/globalThis), [`encodeURI()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/encodeURI)/[`decodeURI()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/decodeURI), [`Number`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number), [`RegExp`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp), etc.
+ECMAScript standard built-in APIs are defined by [ECMA-262](https://ecma-international.org/publications-and-standards/standards/ecma-262/) and implemented natively by the [QuickJS](https://github.com/quickjs-ng/quickjs/) engine embedded in Rsvim. They are available globally without importing additional modules. Examples include [`globalThis`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/globalThis), [`encodeURI()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/encodeURI), [`decodeURI()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/decodeURI), [`Number`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number), and [`RegExp`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp).
 
-Please reach out to [MDN | Standard built-in objects - JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects) for detailed built-in API references.
+For the complete built-in API reference, see [MDN | Standard built-in objects - JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects).
 
 ## 2. Web Platform APIs
 
-Besides the ECMA standard, a large number of web APIs are also been widely implemented by most javascript-based runtimes: chrome/firefox browsers, node/deno runtimes, etc. The full list of all web APIs and interfaces can be found in [MDN | Web APIs](https://developer.mozilla.org/en-US/docs/Web/API), and the [WinterTC](https://wintertc.org/) community group come up with the [Minimum Common Web Platform API](https://min-common-api.proposal.wintertc.org/) specification, which defines a minimum set of standard web platform APIs for both browser and non-browser javascript-based runtimes. Rsvim tries to follow WinterTC standard, but (maybe) only covers a subset due to the development effort.
+In addition to ECMAScript, most JavaScript runtimes implement a large number of Web Platform APIs, including browsers such as Chrome and Firefox and server-side runtimes such as Node.js and Deno. See [MDN | Web APIs](https://developer.mozilla.org/en-US/docs/Web/API) for the full list of Web Platform APIs and interfaces. The [WinterTC](https://wintertc.org/) technical committee (Ecma TC55) publishes the [Minimum common web API](https://min-common-api.proposal.wintertc.org/) standard, which defines a common subset of Web Platform APIs for JavaScript runtimes to implement for interoperability with the web.
 
-The web APIs are also "global objects" just like ECMA standard built-in APIs.
+Rsvim implements a subset of the Minimum common web API. Currently supported APIs include `TextEncoder`, `TextDecoder`, timers, `queueMicrotask`, and `reportError`. See the [Web API](00__web/README.md) reference for the complete list. Web Platform APIs are host-provided APIs exposed on the global object (`globalThis`).
 
 ## 3. Rsvim APIs
 
-Similar to node/deno, Rsvim provides a set of APIs to help users manipulating both editor and operating system. The APIs can be divided into two groups: editor related and general purposed.
+Like Node.js and Deno, Rsvim provides a set of APIs that let scripts interact with both the editor and the operating system. These APIs are divided into two groups: editor APIs and general APIs.
 
-### 2.1. Editor APIs
+### 3.1. Editor APIs
 
-Editor APIs are for the text editor itself, including windows, buffers, cursors, commands, etc. They can be accessed via the global object [`Rsvim`](rsvim/namespaces/Rsvim), similar to the [`vim`](https://neovim.io/doc/user/lua.html#Lua) lua global namespace in Neovim.
+Editor APIs control the text editor itself, including buffers, commands, options, and syntax highlighting. Access them through the global [`Rsvim`](rsvim/namespaces/Rsvim) object, similar to the [`vim`](https://neovim.io/doc/user/lua.html#Lua) Lua global namespace in Neovim.
 
-### 2.2. General APIs
+### 3.2. General APIs
 
-General APIs are similar to a standard library in other programming languages. But Rsvim focus on text editing, the existence of all APIs only serves this purpose, they are mostly related to file system, network/http, date time, IPC/RPC and child process management, etc. For web and browser related APIs, they will not be provided.
-
-These APIs also share the same global object [`Rsvim`](rsvim/namespaces/Rsvim).
+General APIs are similar to a standard library in other programming languages. They provide supporting functionality such as file system access and child process management through the same global [`Rsvim`](rsvim/namespaces/Rsvim) object. Browser-only APIs, such as DOM APIs, are not provided. The shared Web Platform APIs are documented above in [Web Platform APIs](#2-web-platform-apis).
 
 :::warning
-Rsvim editor exposes the rust implemented APIs to the JavaScript world by binding them to the `__InternalRsvimGlobalObject` global object, which should never be directly used. The `Rsvim` is a thin wrapper on it.
+Rsvim exposes its Rust-implemented APIs to JavaScript through the `__InternalRsvimGlobalObject` global object. Do not use `__InternalRsvimGlobalObject` directly. The `Rsvim` global object is a thin wrapper around it.
 :::
