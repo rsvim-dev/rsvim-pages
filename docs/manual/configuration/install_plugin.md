@@ -4,7 +4,7 @@ sidebar_position: 5
 
 # Install Plugin
 
-A plugin is still the same thing we mentioned in previous sections, e.g. a single javascript/typescript file is a plugin, a package is a plugin as well.
+A plugin is still the same thing we mentioned in previous sections, e.g. a single javascript file is a plugin, a package is a plugin as well.
 
 Difference is the concept: "module" or "package" is how you structure your configurations, while "plugin" is how these configurations are shared and distributed among the community and users.
 

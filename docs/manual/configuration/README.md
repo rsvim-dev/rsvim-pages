@@ -4,11 +4,11 @@ sidebar_position: 5
 
 # Configuration
 
-Rsvim uses javascript/typescript scripts to configure its behavior, script drives everything.
+Rsvim uses javascript scripts to configure its behavior, script drives everything.
 
 ## Config Home and Entry Point
 
-At startup, Rsvim chooses a local directory as its config home, and a `rsvim.js` (or `rsvim.ts`) file under that directory as the entry point.
+At startup, Rsvim chooses a local directory as its config home, and a `rsvim.js` file under that directory as the entry point.
 
 The entry point script will be executed to apply all configurations.
 
@@ -21,7 +21,7 @@ Rsvim tries to find its config home in following 3 locations in turn, picks the 
 First it tries to find whether the [FreeDesktop Directory Specification](https://specifications.freedesktop.org/basedir-spec/latest/) directory and entry file exist:
 
 - Config home: `$XDG_CONFIG_HOME/rsvim/`
-- Config entry: `$XDG_CONFIG_HOME/rsvim/rsvim.{js,ts}`
+- Config entry: `$XDG_CONFIG_HOME/rsvim/rsvim.js`
 
 :::tip
 
@@ -38,13 +38,13 @@ For environment variable `$XDG_CONFIG_HOME`, it has different default value on d
 Then it tries to find whether below directory and entry file exist:
 
 - Config home: `~/.rsvim/`
-- Config entry: `~/.rsvim/rsvim.{js,ts}`
+- Config entry: `~/.rsvim/rsvim.js`
 
-### `~/.rsvim.{js,ts}`
+### `~/.rsvim.js`
 
 Finally it tries to find whether below entry file exists:
 
-- Config entry: `~/.rsvim.{js,ts}`
+- Config entry: `~/.rsvim.js`
 
 For the last location, it doesn't have a config home at all. This will disable package resolving for Rsvim, while file-based modules are still available though.
 

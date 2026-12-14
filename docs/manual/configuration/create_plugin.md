@@ -34,7 +34,7 @@ A recommended project structure is:
 
 ### Code Generation
 
-Rsvim uses almost the latest V8 engine, which sticks to the latest ECMA standard, thus "esnext" is recommended to generate modern js code. We don't need to assume any technical debt.
+Rsvim uses the [QuickJS](https://github.com/quickjs-ng/quickjs/) engine, which supports modern ECMA standard, thus "esnext" is recommended to generate modern js code. We don't need to assume any technical debt.
 
 ```json
 {

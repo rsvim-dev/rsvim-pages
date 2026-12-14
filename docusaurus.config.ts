@@ -4,7 +4,7 @@ import type * as Preset from "@docusaurus/preset-classic";
 
 const config: Config = {
   title: "RSVIM",
-  tagline: "The VIM editor reinvented in Rust+TypeScript.",
+  tagline: "The VIM editor reinvented in Rust+JavaScript.",
   favicon:
     "https://cdn.jsdelivr.net/gh/rsvim-dev/assets@main/logo/RSVIM-logo-square.png",
 
