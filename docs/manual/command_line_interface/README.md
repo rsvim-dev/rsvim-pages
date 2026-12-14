@@ -7,7 +7,7 @@ sidebar_position: 4
 This section introduces the `rsvim` command line. Here are all the arguments and options:
 
 ```text
-RSVIM - The VIM editor reinvented in Rust+TypeScript
+RSVIM - The VIM editor reinvented in Rust+JavaScript
 
 Usage: rsvim [FILE]...
 

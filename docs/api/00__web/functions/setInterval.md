@@ -49,7 +49,7 @@ A function to be executed every `delay` milliseconds.
 </td>
 <td>
 
-(Optional) The milliseconds that the timer should delay in between execution of the function, by default is `1`.
+(Optional) The milliseconds that the timer should delay in between execution of the function, by default is `1`. It is truncated to an integer and bounded to the range of `[1, 2147483647]`.
 
 </td>
 </tr>
@@ -81,4 +81,4 @@ The ID (integer) which identifies the timer created.
 
 ## Throws
 
-Throws [TypeError](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/TypeError) if callback is not a function, or delay is neither a number or undefined.
+Throws [Error](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Error) if callback is not a function, or delay is neither a number or undefined.

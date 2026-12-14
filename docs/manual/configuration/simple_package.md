@@ -7,10 +7,10 @@ sidebar_position: 3
 With config home, you can import a package that containing multiple files.
 
 :::warning
-As mentioned in [Configuration](./#rsvimjsts), the entry point `~/.rsvim.{js,ts}` doesn't have a config home, it cannot import any packages.
+As mentioned in [Configuration](./#rsvimjs), the entry point `~/.rsvim.js` doesn't have a config home, it cannot import any packages.
 :::
 
-A simple package is a directory that containing a `index.js` (or `index.ts`) script (but without a `package.json` file), Rsvim can import the package by the directory name.
+A simple package is a directory that containing a `index.js` script (but without a `package.json` file), Rsvim can import the package by the directory name.
 
 ## Example
 
@@ -50,6 +50,6 @@ syntax.hello("Rsvim!");
 
 Rsvim will look for the `"syntax"` package in its config home by the directory name `syntax`.
 
-In simple package, entry point is by default resolved to the `index.js` or `index.ts` script file. In this example, the `"syntax"` specifier is resolved to the `syntax/index.js` file.
+In simple package, entry point is by default resolved to the `index.js` script file. In this example, the `"syntax"` specifier is resolved to the `syntax/index.js` file.
 
 Once a package directory contains a `package.json` file, it becomes a [NPM package](./npm_package.md).

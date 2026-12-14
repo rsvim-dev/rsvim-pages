@@ -60,6 +60,7 @@ Per the [WHATWG Encoding Standard](https://encoding.spec.whatwg.org/), the encod
 <tr>
 <th>Parameter</th>
 <th>Type</th>
+<th>Default value</th>
 <th>Description</th>
 </tr>
 </thead>
@@ -67,17 +68,22 @@ Per the [WHATWG Encoding Standard](https://encoding.spec.whatwg.org/), the encod
 <tr>
 <td>
 
-`encoding?`
+`encoding`
 
 </td>
 <td>
 
-`string`
+`unknown`
 
 </td>
 <td>
 
-(Optional) Decoder encoding, by default is "utf-8".
+`"utf-8"`
+
+</td>
+<td>
+
+Encoding label, converted to a string. Defaults to "utf-8" when omitted or `undefined`.
 
 </td>
 </tr>
@@ -94,7 +100,12 @@ Per the [WHATWG Encoding Standard](https://encoding.spec.whatwg.org/), the encod
 </td>
 <td>
 
-(Optional) Decode options, by default is `{fatal: false, ignoreBOM: false}`.
+`undefined`
+
+</td>
+<td>
+
+Decode options. The `fatal` and `ignoreBOM` flags are converted to booleans and default to `false`.
 
 </td>
 </tr>
@@ -107,6 +118,11 @@ Per the [WHATWG Encoding Standard](https://encoding.spec.whatwg.org/), the encod
 <td>
 
 `boolean`
+
+</td>
+<td>
+
+`undefined`
 
 </td>
 <td>
@@ -128,6 +144,11 @@ Per the [WHATWG Encoding Standard](https://encoding.spec.whatwg.org/), the encod
 </td>
 <td>
 
+`undefined`
+
+</td>
+<td>
+
 &hyphen;
 
 </td>
@@ -142,6 +163,8 @@ Per the [WHATWG Encoding Standard](https://encoding.spec.whatwg.org/), the encod
 #### Example
 
 ```javascript
+const cmd = Rsvim.cmd;
+
 const bytes = new Uint8Array([
   0xf0, 0x9d, 0x93, 0xbd,
   0xf0, 0x9d, 0x93, 0xae,
@@ -149,7 +172,7 @@ const bytes = new Uint8Array([
   0xf0, 0x9d, 0x93, 0xbd
 ]);
 if (new TextDecoder().decode(bytes) !== "𝓽𝓮𝔁𝓽") {
-  Rsvim.cmd.echo("Failed to decode");
+  cmd.echo("Failed to decode");
 }
 ```
 
@@ -161,7 +184,11 @@ if (new TextDecoder().decode(bytes) !== "𝓽𝓮𝔁𝓽") {
 
 #### Throws
 
-Throws [TypeError](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/TypeError) if encoding is not a string or options is invalid. Throw [RangeError](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/RangeError) if encoding is unknown or not support.
+[TypeError](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/TypeError) if the encoding cannot be converted to a string, or with code `ERR_INVALID_ARG_TYPE` if options is not an object.
+
+#### Throws
+
+[RangeError](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/RangeError) with code `ERR_ENCODING_NOT_SUPPORTED` for an unsupported encoding label.
 
 ## Accessors
 
@@ -173,7 +200,8 @@ Throws [TypeError](https://developer.mozilla.org/docs/Web/JavaScript/Reference/G
 get encoding(): string;
 ```
 
-The encoding used by decoder.
+The canonical name of the encoding used by decoder, e.g. `"utf-8"` or
+`"gbk"`.
 
 ##### Returns
 
@@ -219,7 +247,7 @@ Whether ignore unicode "Byte-Order-Mark" (BOM) when decoding the data.
 decode(input?, options?): string;
 ```
 
-Decode a bytes array to string text. The bytes array can be a [ArrayBuffer](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer), [TypedArray](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/TypedArray) or [DataView](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/DataView).
+Decode a bytes array to string text. The bytes array can be an [ArrayBuffer](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer), [SharedArrayBuffer](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/SharedArrayBuffer), [TypedArray](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/TypedArray) or [DataView](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/DataView).
 
 #### Parameters
 
@@ -235,12 +263,12 @@ Decode a bytes array to string text. The bytes array can be a [ArrayBuffer](http
 <tr>
 <td>
 
-`input?`
+`input`
 
 </td>
 <td>
 
- \| [`ArrayBuffer`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer) \| [`DataView`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/DataView)\<`ArrayBufferLike`\> \| [`TypedArray`](../type-aliases/TypedArray.md)
+ \| [`ArrayBuffer`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer) \| [`SharedArrayBuffer`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/SharedArrayBuffer) \| [`DataView`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/DataView)\<`ArrayBufferLike`\> \| [`TypedArray`](../type-aliases/TypedArray.md)
 
 </td>
 <td>
@@ -262,7 +290,7 @@ Decode a bytes array to string text. The bytes array can be a [ArrayBuffer](http
 </td>
 <td>
 
-(Optional) Decode options, by default is `{stream: false}`. When decode a stream data (e.g. read from tcp network) while reading it and cannot determine the end of bytes, should set `stream` option to `true`.
+Decode options. The `stream` flag is converted to a boolean and defaults to `false`. Set it to `true` when more bytes are expected.
 
 </td>
 </tr>
@@ -313,4 +341,8 @@ str2 += decoder.decode(undefined, {stream: false}); // Flush buffer and finish d
 
 #### Throws
 
-Throws [TypeError](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/TypeError) if input is not a Uint8Array, or options is invalid, or the data is malformed and `fatal` option is set.
+[TypeError](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/TypeError) with code `ERR_INVALID_ARG_TYPE` if input is not an [ArrayBuffer](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer), [SharedArrayBuffer](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/SharedArrayBuffer), [TypedArray](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/TypedArray) or [DataView](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/DataView), or options is not an object.
+
+#### Throws
+
+[TypeError](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/TypeError) with code `ERR_ENCODING_INVALID_ENCODED_DATA` if the data is malformed and `fatal` is set.

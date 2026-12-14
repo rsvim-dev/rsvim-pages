@@ -4,7 +4,7 @@ import type * as Preset from "@docusaurus/preset-classic";
 
 const config: Config = {
   title: "RSVIM",
-  tagline: "The VIM editor reinvented in Rust+TypeScript.",
+  tagline: "The VIM editor reinvented in Rust+JavaScript.",
   favicon:
     "https://cdn.jsdelivr.net/gh/rsvim-dev/assets@main/logo/RSVIM-logo-square.png",
 
@@ -211,13 +211,12 @@ const config: Config = {
 
       const PathSuffixes = {
         "Rsvim/README.md": "Rsvim",
-        "RsvimBuf/README.md": "RsvimBuf",
-        "RsvimCmd/README.md": "RsvimCmd",
-        "RsvimFs/README.md": "RsvimFs",
-        "RsvimOpt/README.md": "RsvimOpt",
-        "RsvimProc/README.md": "RsvimProc",
-        "RsvimRt/README.md": "RsvimRt",
-        "RsvimSyn/README.md": "RsvimSyn",
+        "Rsvim/namespaces/buf/README.md": "buf",
+        "Rsvim/namespaces/cmd/README.md": "cmd",
+        "Rsvim/namespaces/fs/README.md": "fs",
+        "Rsvim/namespaces/opt/README.md": "opt",
+        "Rsvim/namespaces/process/README.md": "process",
+        "Rsvim/namespaces/syn/README.md": "syn",
         "TextEncoder/README.md": "TextEncoder",
         "TextDecoder/README.md": "TextDecoder",
       };

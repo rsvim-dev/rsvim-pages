@@ -20,11 +20,11 @@ Options and file names from the `rsvim` command line are inspected. Several kind
 
 ## 3. Load Configuration
 
-Detect the configuration home and entry point `rsvim.js` (or `rsvim.ts`). The entry point script is executed to apply all configurations. There're several options to choose:
+Detect the configuration home and entry point `rsvim.js`. The entry point script is executed to apply all configurations. There're several options to choose:
 
-1. `$XDG_CONFIG_HOME/rsvim` (config home) and `$XDG_CONFIG_HOME/rsvim/rsvim.{js,ts}` (config entry)
-2. `$HOME/.rsvim` (config home) and `$HOME/.rsvim/rsvim.{js,ts}` (config entry)
-3. `$HOME/.rsvim.{js,ts}` (config entry)
+1. `$XDG_CONFIG_HOME/rsvim` (config home) and `$XDG_CONFIG_HOME/rsvim/rsvim.js` (config entry)
+2. `$HOME/.rsvim` (config home) and `$HOME/.rsvim/rsvim.js` (config entry)
+3. `$HOME/.rsvim.js` (config entry)
 
 :::tip
 Checkout [Configuration](/docs/manual/configuration) for more details.

@@ -1,4 +1,5 @@
 [tools]
+just = "latest"
 node = "latest"
 "npm:prettier" = "latest"
 "npm:markdownlint" = "latest"

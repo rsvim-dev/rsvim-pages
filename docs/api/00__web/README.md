@@ -138,7 +138,7 @@ Cancel a repeated timer previously established by calling [setInterval](function
 
 **Throws**
 
-Throws [TypeError](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/TypeError) if ID is not an integer.
+Throws [Error](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Error) if ID is not an integer.
 
 </td>
 </tr>
@@ -154,7 +154,7 @@ Cancel a timeout previously established by calling [setTimeout](functions/setTim
 
 **Throws**
 
-Throws [TypeError](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/TypeError) if ID is not an integer.
+Throws [Error](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Error) if ID is not an integer.
 
 </td>
 </tr>
@@ -172,7 +172,7 @@ to drive the script's execution environment.
 
 **Throws**
 
-Throws [TypeError](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/TypeError) if callback is not a function.
+Throws [Error](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Error) if callback is not a function.
 
 </td>
 </tr>
@@ -200,7 +200,7 @@ Set a repeated timer that calls a function, with a fixed time delay between each
 
 **Throws**
 
-Throws [TypeError](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/TypeError) if callback is not a function, or delay is neither a number or undefined.
+Throws [Error](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Error) if callback is not a function, or delay is neither a number or undefined.
 
 </td>
 </tr>
@@ -216,7 +216,7 @@ Set a timer which executes a function or specified piece of code once the timer 
 
 **Throws**
 
-Throws [TypeError](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/TypeError) if callback is not a function, or delay is neither a number or undefined.
+Throws [Error](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Error) if callback is not a function, or delay is neither a number or undefined.
 
 </td>
 </tr>

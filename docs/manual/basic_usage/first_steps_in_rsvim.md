@@ -184,7 +184,7 @@ Now you can verify the file changes in file system.
 After saving the file, you exit Rsvim by typing:
 
 ```text
-:js Rsvim.rt.exit();<Enter>
+:js Rsvim.process.exit();<Enter>
 ```
 
 :::note

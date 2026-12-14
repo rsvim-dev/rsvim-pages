@@ -43,7 +43,7 @@ The encoding used by encoder, this always returns "utf-8".
 ### encode()
 
 ```ts
-encode(input): Uint8Array;
+encode(input?): Uint8Array;
 ```
 
 Encode string text to [Uint8Array](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array).
@@ -55,6 +55,7 @@ Encode string text to [Uint8Array](https://developer.mozilla.org/docs/Web/JavaSc
 <tr>
 <th>Parameter</th>
 <th>Type</th>
+<th>Default value</th>
 <th>Description</th>
 </tr>
 </thead>
@@ -67,12 +68,17 @@ Encode string text to [Uint8Array](https://developer.mozilla.org/docs/Web/JavaSc
 </td>
 <td>
 
-`string`
+`unknown`
 
 </td>
 <td>
 
-Text that need encode.
+`""`
+
+</td>
+<td>
+
+Value to encode as text. Defaults to an empty string when omitted or `undefined`.
 
 </td>
 </tr>
@@ -93,7 +99,7 @@ const encodedBytes = new TextEncoder().encode("Hello, World!");
 
 #### Throws
 
-Throws [TypeError](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/TypeError) if input is not a string.
+[TypeError](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/TypeError) if the input cannot be converted to a string.
 
 ***
 
@@ -196,4 +202,4 @@ Encode result, it contains two numbers: the "read" Unicode code units from src s
 
 #### Throws
 
-Throws [TypeError](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/TypeError) if src is not a string, or dest is not a [Uint8Array](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array).
+[TypeError](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/TypeError) with code `ERR_INVALID_ARG_TYPE` if src is not a string or dest is not a [Uint8Array](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array).
