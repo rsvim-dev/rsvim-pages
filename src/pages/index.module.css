@@ -25,15 +25,12 @@
 }
 
 .heroGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  gap: clamp(2.5rem, 4.8vw, 4.75rem);
-  align-items: center;
+  max-width: 46rem;
 }
 
 .heroCopy {
   min-width: 0;
-  max-width: 35rem;
+  max-width: 46rem;
 }
 
 .brandMark {
@@ -134,23 +131,9 @@
   }
 }
 
-.heroVisual {
-  position: relative;
-  min-width: 0;
-}
-
 @media (max-width: 996px) {
-  .heroGrid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2.75rem;
-  }
-
   .heroCopy {
     max-width: 40rem;
-  }
-
-  .heroVisual {
-    max-width: 720px;
   }
 
   .brandMark {
