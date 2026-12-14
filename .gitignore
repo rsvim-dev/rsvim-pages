@@ -26,7 +26,6 @@ yarn-error.log*
 # Generated Typedocs
 runtime
 typedoc
-.ImportMeta.md
 
 *.svg.bkp
 

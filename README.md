@@ -15,6 +15,6 @@ To setup local environment, please install below dependencies:
 - To format source code and docs, please run `prettier -w .`.
 - To sync API docs from `rsvim`, please follow below steps:
   1. Clone `rsvim` repo in the sibling directory under the same parent directory as _this_ repo.
-  2. Run the `./sync.py` script to sync all API docs.
+  2. Run `just sync` to sync all API docs.
 - To tag a version, please run command: `npm run docusaurus docs:version 0.1.0` (see [Docusaurus - Versioning](https://docusaurus.io/docs/versioning)).
 - To create SVG image, please use [draw.io desktop](https://github.com/jgraph/drawio-desktop/releases).
