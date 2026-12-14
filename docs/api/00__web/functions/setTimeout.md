@@ -1,7 +1,7 @@
 ```ts
 function setTimeout(
    callback, 
-   delay, 
+   delay?, 
    ...args
 ): number;
 ```
@@ -39,7 +39,7 @@ A function to be executed after the timer expires.
 <tr>
 <td>
 
-`delay`
+`delay?`
 
 </td>
 <td>
@@ -49,14 +49,14 @@ A function to be executed after the timer expires.
 </td>
 <td>
 
-(Optional) The milliseconds that the timer should wait before the function is executed, by default is `1`.
+(Optional) The milliseconds that the timer should wait before the function is executed, by default is `1`. It is truncated to an integer and bounded to the range of `[1, 2147483647]`.
 
 </td>
 </tr>
 <tr>
 <td>
 
-...`args`
+...`args?`
 
 </td>
 <td>
@@ -81,4 +81,4 @@ The ID (integer) which identifies the timer created.
 
 ## Throws
 
-Throws [TypeError](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/TypeError) if callback is not a function, or delay is neither a number or undefined.
+Throws [Error](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Error) if callback is not a function, or delay is neither a number or undefined.

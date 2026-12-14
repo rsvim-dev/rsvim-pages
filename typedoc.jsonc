@@ -1,7 +1,8 @@
 {
   // "typedoc" options
   "name": "Rsvim",
-  "entryPoints": ["./runtime/*.ts"],
+  "entryPoints": ["../rsvim/src/00__web.ts", "../rsvim/src/01__rsvim.ts"],
+  "tsconfig": "../rsvim/tsconfig.json",
   "exclude": [],
   "disableSources": true,
   "sort": ["kind", "static-first", "alphabetical", "visibility"],

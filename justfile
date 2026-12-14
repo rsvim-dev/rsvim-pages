@@ -1,4 +1,3 @@
-rsvim_src := "../rsvim/runtime"
 import_meta := "00__web/classes/ImportMeta.md"
 
 # List available recipes.
@@ -7,10 +6,8 @@ default:
 
 # Sync API docs from the sibling rsvim repository.
 sync:
-    @test -d "{{rsvim_src}}" || { echo "Missing rsvim runtime: {{rsvim_src}}" >&2; exit 1; }
-    rm -rf runtime typedoc
-    cp -R "{{rsvim_src}}" runtime
-
+    @test -d ../rsvim/src || { echo "Missing Rsvim sources: ../rsvim/src" >&2; exit 1; }
+    rm -rf typedoc
     npm run typedoc
     test -d typedoc/00__web
     test -d typedoc/01__rsvim
