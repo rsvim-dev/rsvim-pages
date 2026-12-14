@@ -22,11 +22,6 @@ const FeatureList: FeatureItem[] = [
     ),
   },
   {
-    title: "Programmable",
-    Svg: require("@site/static/img/musical_keyboard.svg").default,
-    description: <>JavaScript-based runtime.</>,
-  },
-  {
     title: "Multiplayer",
     Svg: require("@site/static/img/footprints.svg").default,
     description: <>Multiple users access remotely and work together.</>,

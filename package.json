@@ -36,7 +36,7 @@
     "typedoc": "^0.28.20",
     "typedoc-plugin-markdown": "^4.13.0",
     "typedoc-plugin-mdn-links": "^5.1.1",
-    "typescript": "~5.9.3"
+    "typescript": "~6.0.3"
   },
   "browserslist": {
     "production": [
@@ -51,12 +51,12 @@
     ]
   },
   "engines": {
-    "node": ">=18.0"
+    "node": ">=20.0"
   },
   "allowScripts": {
-    "@swc/core@1.15.46": true,
-    "core-js@3.42.0": true,
-    "esbuild@0.28.1": true,
-    "workerd@1.20260828.1": true
+    "@swc/core@1.16.30": true,
+    "core-js@3.51.0": true,
+    "esbuild@0.28.2": true,
+    "workerd@1.20261208.1": true
   }
 }
