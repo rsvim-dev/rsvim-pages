@@ -4,7 +4,7 @@ authors: [linrongbin16]
 tags: [announcement]
 ---
 
-After about one and a half years of development, RSVIM finally released its first version: v0.1.2!
+After about a year and a half of development, RSVIM has released its first version: v0.1.2!
 
 {/* truncate */}
 
@@ -12,16 +12,16 @@ After about one and a half years of development, RSVIM finally released its firs
 
 v0.1.2 is a minimal prototype with extremely limited functionality, but still includes several core components of the text editor:
 
-1. Three basic editing modes: normal, insert and command-line.
-2. Scripted user configuration: user can customize their configurations through JavaScript and TypeScript. About 10 basic options are provided.
-3. Text editing: creat and open text file, preview in normal mode, insert text in insert mode, control the editor in command-line mode.
-4. Runtime API: About 5 basic JavaScript APIs are provided, along with the builtin `:js` ex command to allow user to save file and quit.
+1. Three basic editing modes: normal, insert, and command-line.
+2. Scripted user configuration: users can customize their configuration through JavaScript and TypeScript. About 10 basic options are provided.
+3. Text editing: create and open text files, view them in normal mode, insert text in insert mode, and control the editor in command-line mode.
+4. Runtime API: About 5 basic JavaScript APIs are provided, along with the built-in `:js` ex command that lets users save files and quit.
 
 ## Features
 
-Here are some demos and comparison with Vim.
+Here are some demos and comparisons with Vim.
 
-> Demos are recorded with Mac and kitty terminal.
+> Demos were recorded on macOS with the kitty terminal.
 
 export const ComparisonDemo = ({ children, vimUrl, rsvimUrl }) => (
   <ul
@@ -149,7 +149,7 @@ Rsvim.opt.lineBreak = true;
 
 ### Editing
 
-This screen recording will demo how to open and edit a file, save content and quit.
+This screen recording demonstrates how to open and edit a file, save it, and quit.
 
 <Demo
   rsvimUrl={
@@ -159,15 +159,15 @@ This screen recording will demo how to open and edit a file, save content and qu
 
 ## Vision
 
-RSVIM has been born with the gene of excellence:
+RSVIM was built with excellence in mind:
 
-1. Compared with traditional TUI application's "input" => "calculation" => "output" synchronous process, it is more like a HTTP API server that serves you. It runs naturally in an asynchronous multi-threaded runtime, which easily utilizes all CPUs and schedules all IO tasks asynchronously.
-2. Borrowing ideas from GUI and CSS frameworks, the UI widget tree, canvas and (TODO) layout system are built from scratch. Although it is still too simple now, it brings the potential for a truly powerful and flexible UI system.
-3. JavaScript/TypeScript and their community have brought broader prospects and potential to RSVIM. You can think of RSVIM as a javascript-based runtime similar to node and deno (but highly specialized for text editing). In the future, plugins will be a npm package, published and updated directly using the npm registry.
+1. Unlike a traditional TUI application's synchronous "input" => "calculation" => "output" process, it works more like an HTTP API server. It runs naturally in an asynchronous multi-threaded runtime that readily uses all CPU cores and schedules all I/O tasks asynchronously.
+2. Borrowing ideas from GUI and CSS frameworks, the UI widget tree, canvas, and (TODO) layout system are built from scratch. It is still too simple now, but it offers the potential for a truly powerful and flexible UI system.
+3. JavaScript/TypeScript and their community have brought broader prospects and potential to RSVIM. You can think of RSVIM as a JavaScript-based runtime similar to Node.js and Deno, but highly specialized for text editing. In the future, plugins will be npm packages, published and updated directly through the npm registry.
 
 ## What's Next
 
-Too many features are still waiting to be implemented and improved. Here are some of the most important next steps I can think of:
+Many features still need to be implemented and improved. Here are some of the most important next steps I can think of:
 
 1.  Ex commands.
 2.  Other editing modes: visual, operator-pending, terminal, etc.

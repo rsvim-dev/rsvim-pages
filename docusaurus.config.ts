@@ -155,20 +155,8 @@ const config: Config = {
           title: "Reference",
           items: [
             {
-              label: "Vim help",
-              to: "https://vimhelp.org/",
-            },
-            {
-              label: "Neovim help",
-              to: "https://neovim.io/doc/user/index.html",
-            },
-            {
-              label: "Deno API",
-              to: "https://docs.deno.com/api/deno/~/Deno",
-            },
-            {
-              label: "WinterTC",
-              to: "https://min-common-api.proposal.wintertc.org/",
+              label: "RFC",
+              href: "https://github.com/rsvim-dev/rfc",
             },
           ],
         },
@@ -178,19 +166,6 @@ const config: Config = {
             {
               label: "Discord",
               href: "https://discord.gg/5KtRUCAByB",
-            },
-          ],
-        },
-        {
-          title: "More",
-          items: [
-            {
-              label: "Blog",
-              to: "/blog",
-            },
-            {
-              label: "RFC",
-              href: "https://github.com/rsvim-dev/rfc",
             },
           ],
         },
