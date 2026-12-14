@@ -17,15 +17,18 @@ function HomepageHeader() {
               <Logo />
             </div>
             <Heading as="h1" className={styles.title}>
-              The VIM editor, reinvented in Rust and JavaScript.
+              The VIM editor, reinvented in Rust + JavaScript.
             </Heading>
             <p className={styles.lead}>
               Built from scratch on Rust, Tokio, and QuickJS. Keep modal
-              editing, script your configuration in JavaScript, and extend
-              with ES modules and npm packages.
+              editing, script your configuration in JavaScript, and extend with
+              ES modules and npm packages.
             </p>
             <div className={styles.actions}>
-              <Link className={styles.primaryAction} to="/docs/manual/get_started">
+              <Link
+                className={styles.primaryAction}
+                to="/docs/manual/get_started"
+              >
                 Get Started
               </Link>
               <Link
