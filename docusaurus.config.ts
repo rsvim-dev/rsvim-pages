@@ -133,17 +133,12 @@ const config: Config = {
       style: "dark",
       links: [
         {
-          title: "Reference",
+          title: "Link",
           items: [
             {
               label: "RFC",
               href: "https://github.com/rsvim-dev/rfc",
             },
-          ],
-        },
-        {
-          title: "Community",
-          items: [
             {
               label: "Discord",
               href: "https://discord.gg/5KtRUCAByB",
