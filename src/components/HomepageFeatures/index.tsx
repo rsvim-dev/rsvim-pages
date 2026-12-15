@@ -18,7 +18,7 @@ const FeatureList: FeatureItem[] = [
     title: "Flexible",
     Svg: require("@site/static/img/artist_palette.svg").default,
     description: (
-      <>Powerful TUI engine that provides widgets, event handlers, layouts, and more.</>
+      <>TUI with widgets, event handlers, layouts and more.</>
     ),
   },
   {
