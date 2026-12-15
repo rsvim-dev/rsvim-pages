@@ -12,19 +12,19 @@ const FeatureList: FeatureItem[] = [
   {
     title: "Speed",
     Svg: require("@site/static/img/lightning.svg").default,
-    description: <>Fully utilizes all CPU cores and never freezes.</>,
+    description: <>Use all CPU cores and never freezes.</>,
   },
   {
     title: "Flexible",
     Svg: require("@site/static/img/artist_palette.svg").default,
     description: (
-      <>Powerful TUI engine with widgets, event handlers, layouts, etc.</>
+      <>TUI with widgets, event handlers, layouts and more.</>
     ),
   },
   {
     title: "Multiplayer",
     Svg: require("@site/static/img/footprints.svg").default,
-    description: <>Multiple users access remotely and work together.</>,
+    description: <>Multiple users work together remotely.</>,
   },
   {
     title: "Integrable",
