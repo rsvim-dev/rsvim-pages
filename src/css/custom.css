@@ -4,6 +4,11 @@
  * work well for content-centric websites.
  */
 
+/* Fontsource CSS via jsDelivr: Inter Variable (100-900), IBM Plex Mono 400/700. */
+@import url("https://cdn.jsdelivr.net/npm/@fontsource-variable/inter/index.css");
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono/400.css");
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono/700.css");
+
 html {
   font-family: var(
     --ifm-font-family-base,
@@ -44,10 +49,10 @@ code {
     system-ui,
     sans-serif
   );
-  --ifm-font-family-base: ui-sans-serif, system-ui, sans-serif,
+  --ifm-font-family-base: "Inter Variable", ui-sans-serif, system-ui, sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  --ifm-font-family-monospace: ui-monospace, SFMono-Regular, "SF Mono", Menlo,
-    Consolas, "Liberation Mono", "Courier New", monospace;
+  --ifm-font-family-monospace: "IBM Plex Mono", ui-monospace, SFMono-Regular,
+    "SF Mono", Menlo, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
 /* For readability concerns, you should choose a lighter palette in dark mode. */
@@ -66,8 +71,10 @@ code {
     system-ui,
     sans-serif
   );
-  --ifm-font-family-base: ui-sans-serif, system-ui, sans-serif,
+  --ifm-font-family-base: "Inter Variable", ui-sans-serif, system-ui, sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --ifm-font-family-monospace: "IBM Plex Mono", ui-monospace, SFMono-Regular,
+    "SF Mono", Menlo, Consolas, "Liberation Mono", "Courier New", monospace;
 
   svg path[fill="black"] {
     fill: #fff;
