@@ -133,15 +133,15 @@ const config: Config = {
               label: "Blog",
               to: "/blog",
             },
-          ],
-        },
-        {
-          title: "Link",
-          items: [
             {
               label: "RFC",
               href: "https://github.com/rsvim-dev/rfc",
             },
+          ],
+        },
+        {
+          title: "Community",
+          items: [
             {
               label: "Discord",
               href: "https://discord.gg/5KtRUCAByB",
