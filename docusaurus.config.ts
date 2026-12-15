@@ -107,12 +107,6 @@ const config: Config = {
           position: "left",
           label: "API References",
         },
-        { to: "/blog", label: "Blog", position: "left" },
-        {
-          to: "/sponsor",
-          position: "left",
-          label: "Sponsor",
-        },
         {
           type: "docsVersionDropdown",
           position: "right",
@@ -132,6 +126,15 @@ const config: Config = {
     footer: {
       style: "dark",
       links: [
+        {
+          title: "Resource",
+          items: [
+            {
+              label: "Blog",
+              to: "/blog",
+            },
+          ],
+        },
         {
           title: "Link",
           items: [
