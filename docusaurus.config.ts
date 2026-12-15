@@ -107,12 +107,6 @@ const config: Config = {
           position: "left",
           label: "API References",
         },
-        { to: "/blog", label: "Blog", position: "left" },
-        {
-          to: "/sponsor",
-          position: "left",
-          label: "Sponsor",
-        },
         {
           type: "docsVersionDropdown",
           position: "right",
@@ -133,12 +127,21 @@ const config: Config = {
       style: "dark",
       links: [
         {
-          title: "Link",
+          title: "Resource",
           items: [
+            {
+              label: "Blog",
+              to: "/blog",
+            },
             {
               label: "RFC",
               href: "https://github.com/rsvim-dev/rfc",
             },
+          ],
+        },
+        {
+          title: "Community",
+          items: [
             {
               label: "Discord",
               href: "https://discord.gg/5KtRUCAByB",
