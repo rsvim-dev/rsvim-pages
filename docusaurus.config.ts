@@ -90,7 +90,7 @@ const config: Config = {
       },
     },
     navbar: {
-      title: "RSVIM",
+      // title: "RSVIM",
       logo: {
         src: "https://cdn.jsdelivr.net/gh/rsvim-dev/assets@main/logo/RSVIM-logo-square.png",
       },

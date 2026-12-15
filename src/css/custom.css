@@ -4,21 +4,22 @@
  * work well for content-centric websites.
  */
 
-@import url("https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@200..900&display=swap");
-
-@font-face {
-  font-family: "Open Sans", sans-serif;
-  font-size: 100%;
-}
-
 html {
-  font-family: "Open Sans", sans-serif;
+  font-family: var(
+    --ifm-font-family-base,
+    ui-sans-serif,
+    system-ui,
+    sans-serif,
+    "Apple Color Emoji",
+    "Segoe UI Emoji",
+    "Segoe UI Symbol",
+    "Noto Color Emoji"
+  );
   font-size: 100%;
 }
 
 code {
-  font-family: "Source Code Pro", monospace;
+  font-family: var(--ifm-font-family-monospace, ui-monospace, monospace);
   vertical-align: baseline;
 }
 
@@ -37,9 +38,16 @@ code {
   --ifm-color-primary-lightest: #ff8249;
   /* --ifm-code-font-size: 95%; */
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
-  --ifm-heading-font-family: "Open Sans", sans-serif;
-  --ifm-font-family-base: "Open Sans", sans-serif;
-  --ifm-font-family-monospace: "Source Code Pro", monospace;
+  --ifm-heading-font-family: var(
+    --ifm-font-family-base,
+    ui-sans-serif,
+    system-ui,
+    sans-serif
+  );
+  --ifm-font-family-base: ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --ifm-font-family-monospace: ui-monospace, SFMono-Regular, "SF Mono", Menlo,
+    Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
 /* For readability concerns, you should choose a lighter palette in dark mode. */
@@ -52,8 +60,14 @@ code {
   --ifm-color-primary-lighter: #ff6823;
   --ifm-color-primary-lightest: #ff8249;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
-  --ifm-heading-font-family: "Open Sans", sans-serif;
-  --ifm-font-family-base: "Open Sans", sans-serif;
+  --ifm-heading-font-family: var(
+    --ifm-font-family-base,
+    ui-sans-serif,
+    system-ui,
+    sans-serif
+  );
+  --ifm-font-family-base: ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 
   svg path[fill="black"] {
     fill: #fff;
