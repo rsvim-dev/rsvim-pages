@@ -10,21 +10,12 @@
 @import url("https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono/700.css");
 
 html {
-  font-family: var(
-    --ifm-font-family-base,
-    ui-sans-serif,
-    system-ui,
-    sans-serif,
-    "Apple Color Emoji",
-    "Segoe UI Emoji",
-    "Segoe UI Symbol",
-    "Noto Color Emoji"
-  );
+  font-family: var(--ifm-font-family-base);
   font-size: 100%;
 }
 
 code {
-  font-family: var(--ifm-font-family-monospace, ui-monospace, monospace);
+  font-family: var(--ifm-font-family-monospace);
   vertical-align: baseline;
 }
 
@@ -43,12 +34,7 @@ code {
   --ifm-color-primary-lightest: #ff8249;
   /* --ifm-code-font-size: 95%; */
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
-  --ifm-heading-font-family: var(
-    --ifm-font-family-base,
-    ui-sans-serif,
-    system-ui,
-    sans-serif
-  );
+  --ifm-heading-font-family: var(--ifm-font-family-base);
   --ifm-font-family-base: "Inter Variable", ui-sans-serif, system-ui, sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --ifm-font-family-monospace: "IBM Plex Mono", ui-monospace, SFMono-Regular,
@@ -65,12 +51,7 @@ code {
   --ifm-color-primary-lighter: #ff6823;
   --ifm-color-primary-lightest: #ff8249;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
-  --ifm-heading-font-family: var(
-    --ifm-font-family-base,
-    ui-sans-serif,
-    system-ui,
-    sans-serif
-  );
+  --ifm-heading-font-family: var(--ifm-font-family-base);
   --ifm-font-family-base: "Inter Variable", ui-sans-serif, system-ui, sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --ifm-font-family-monospace: "IBM Plex Mono", ui-monospace, SFMono-Regular,
