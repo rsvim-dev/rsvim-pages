@@ -6,7 +6,7 @@ const config: Config = {
   title: "RSVIM",
   tagline: "The VIM editor reinvented in Rust+JavaScript.",
   favicon:
-    "https://cdn.jsdelivr.net/gh/rsvim-dev/assets@main/logo/RSVIM-logo-square.png",
+    "https://raw.githubusercontent.com/rsvim-dev/assets/main/logo/RSVIM-logo.png",
 
   future: {
     v4: true,
@@ -79,7 +79,7 @@ const config: Config = {
   themeConfig: {
     // Replace with your project's social card
     image:
-      "https://cdn.jsdelivr.net/gh/rsvim-dev/assets@main/logo/RSVIM-logo-square.png",
+      "https://raw.githubusercontent.com/rsvim-dev/assets/main/logo/RSVIM-logo.png",
     tableOfContents: {
       minHeadingLevel: 2,
       maxHeadingLevel: 6,
@@ -92,7 +92,7 @@ const config: Config = {
     navbar: {
       // title: "RSVIM",
       logo: {
-        src: "https://cdn.jsdelivr.net/gh/rsvim-dev/assets@main/logo/RSVIM-logo-square.png",
+        src: "https://raw.githubusercontent.com/rsvim-dev/assets/main/logo/RSVIM-logo.svg",
       },
       items: [
         {
