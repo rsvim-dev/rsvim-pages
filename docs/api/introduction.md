@@ -17,7 +17,7 @@ ECMAScript standard built-in APIs are defined by [ECMA-262](https://ecma-interna
 
 For the complete built-in API reference, see [MDN | Standard built-in objects - JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects).
 
-## 2. Web Platform APIs
+## 2. Web APIs
 
 In addition to ECMAScript, most JavaScript runtimes implement a large number of Web Platform APIs, including browsers such as Chrome and Firefox and server-side runtimes such as Node.js and Deno. See [MDN | Web APIs](https://developer.mozilla.org/en-US/docs/Web/API) for the full list of Web Platform APIs and interfaces. The [WinterTC](https://wintertc.org/) technical committee (Ecma TC55) publishes the [Minimum common web API](https://min-common-api.proposal.wintertc.org/) standard, which defines a common subset of Web Platform APIs for JavaScript runtimes to implement for interoperability with the web.
 

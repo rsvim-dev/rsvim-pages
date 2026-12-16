@@ -17,7 +17,7 @@ ECMAScript's standard built-in APIs are defined by [ECMA-262](https://ecma-inter
 
 Please reach out to [MDN | Standard built-in objects - JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects) for detailed built-in API references.
 
-## 2. Web Platform APIs
+## 2. Web APIs
 
 Besides the ECMA standard, a large number of web APIs are also been widely implemented by most javascript-based runtimes: chrome/firefox browsers, node/deno runtimes, etc. The full list of all web APIs and interfaces can be found in [MDN | Web APIs](https://developer.mozilla.org/en-US/docs/Web/API), and the [WinterTC](https://wintertc.org/) community group come up with the [Minimum Common Web Platform API](https://min-common-api.proposal.wintertc.org/) specification, which defines a minimum set of standard web platform APIs for both browser and non-browser javascript-based runtimes. Rsvim tries to follow WinterTC standard, but (maybe) only covers a subset due to the development effort.
 
