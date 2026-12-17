@@ -196,8 +196,10 @@ const config: Config = {
       };
 
       // Set frontmatter by path suffix
+      // Normalize Windows path separators so the "/" suffixes match.
+      const filePath = params.filePath.replaceAll("\\", "/");
       for (const [suffix, title] of Object.entries(PathSuffixes)) {
-        if (params.filePath.endsWith(suffix)) {
+        if (filePath.endsWith(suffix)) {
           result.frontMatter = {
             title: title,
           };
