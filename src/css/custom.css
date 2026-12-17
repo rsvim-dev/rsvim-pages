@@ -31,8 +31,11 @@ code {
   /* --ifm-code-font-size: 95%; */
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
   --ifm-heading-font-family: var(--ifm-font-family-base);
-  --ifm-font-family-base: "Inter Variable", ui-sans-serif, system-ui, sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --ifm-font-family-base: "Inter Variable", ui-sans-serif, system-ui,
+    "PingFang SC", "Microsoft YaHei", "Hiragino Sans", "Yu Gothic",
+    "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK SC",
+    "Noto Sans CJK JP", "Noto Sans CJK KR", sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --ifm-font-family-monospace: ui-monospace, SFMono-Regular, "SF Mono", "Menlo",
     "Monaco", "Consolas", "Liberation Mono", "Courier New", monospace;
 }
@@ -48,8 +51,11 @@ code {
   --ifm-color-primary-lightest: hsl(167 56% 73%);
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
   --ifm-heading-font-family: var(--ifm-font-family-base);
-  --ifm-font-family-base: "Inter Variable", ui-sans-serif, system-ui, sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --ifm-font-family-base: "Inter Variable", ui-sans-serif, system-ui,
+    "PingFang SC", "Microsoft YaHei", "Hiragino Sans", "Yu Gothic",
+    "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK SC",
+    "Noto Sans CJK JP", "Noto Sans CJK KR", sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --ifm-font-family-monospace: ui-monospace, SFMono-Regular, "SF Mono", "Menlo",
     "Monaco", "Consolas", "Liberation Mono", "Courier New", monospace;
 
