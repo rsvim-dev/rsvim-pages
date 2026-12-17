@@ -33,7 +33,7 @@ Editor APIs control the text editor itself, including buffers, commands, options
 
 ### 3.2. General APIs
 
-General APIs are similar to a standard library in other programming languages. They provide supporting functionality such as file system access and child process management through the same global [`Rsvim`](rsvim/namespaces/Rsvim) object. Browser-only APIs, such as DOM APIs, are not provided. The shared Web Platform APIs are documented above in [Web Platform APIs](#2-web-platform-apis).
+General APIs are similar to a standard library in other programming languages. They provide supporting functionality such as file system access and child process management through the same global [`Rsvim`](rsvim/namespaces/Rsvim) object. Browser-only APIs, such as DOM APIs, are not provided. The shared Web Platform APIs are documented above in [Web Platform APIs](#2-web-apis).
 
 :::warning
 Rsvim exposes its Rust-implemented APIs to JavaScript through the `__InternalRsvimGlobalObject` global object. Do not use `__InternalRsvimGlobalObject` directly. The `Rsvim` global object is a thin wrapper around it.
