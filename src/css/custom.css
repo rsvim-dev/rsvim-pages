@@ -88,13 +88,13 @@ code {
 
 /* You can override the default Infima variables here. */
 :root {
-  --ifm-color-primary: #3578e5;
-  --ifm-color-primary-dark: #306cce;
-  --ifm-color-primary-darker: #2d66c3;
-  --ifm-color-primary-darkest: #2554a0;
-  --ifm-color-primary-light: #538ce9;
-  --ifm-color-primary-lighter: #72a1ed;
-  --ifm-color-primary-lightest: #9abcf2;
+  --ifm-color-primary: #2a60b7;
+  --ifm-color-primary-dark: #2656a5;
+  --ifm-color-primary-darker: #24529c;
+  --ifm-color-primary-darkest: #1e4380;
+  --ifm-color-primary-light: #4270ba;
+  --ifm-color-primary-lighter: #5b81be;
+  --ifm-color-primary-lightest: #7b96c2;
   --ifm-line-height-base: 1.5;
   --ifm-heading-font-weight: 600;
   --ifm-code-font-size: 87.5%;
