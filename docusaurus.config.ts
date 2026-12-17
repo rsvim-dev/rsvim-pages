@@ -90,7 +90,7 @@ const config: Config = {
       },
     },
     navbar: {
-      // title: "RSVIM",
+      title: "RSVIM",
       logo: {
         src: "https://raw.githubusercontent.com/rsvim-dev/assets/main/logo/RSVIM-logo.svg",
       },
@@ -99,13 +99,13 @@ const config: Config = {
           type: "docSidebar",
           sidebarId: "userManualSidebarId",
           position: "left",
-          label: "User Manual",
+          label: "Docs",
         },
         {
           type: "docSidebar",
           sidebarId: "apiReferencesSidebarId",
           position: "left",
-          label: "API References",
+          label: "API",
         },
         {
           label: "Blog",
@@ -196,8 +196,10 @@ const config: Config = {
       };
 
       // Set frontmatter by path suffix
+      // Normalize Windows path separators so the "/" suffixes match.
+      const filePath = params.filePath.replaceAll("\\", "/");
       for (const [suffix, title] of Object.entries(PathSuffixes)) {
-        if (params.filePath.endsWith(suffix)) {
+        if (filePath.endsWith(suffix)) {
           result.frontMatter = {
             title: title,
           };
