@@ -99,13 +99,13 @@ const config: Config = {
           type: "docSidebar",
           sidebarId: "userManualSidebarId",
           position: "left",
-          label: "User Manual",
+          label: "Docs",
         },
         {
           type: "docSidebar",
           sidebarId: "apiReferencesSidebarId",
           position: "left",
-          label: "API References",
+          label: "API",
         },
         {
           label: "Blog",
