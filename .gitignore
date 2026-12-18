@@ -25,6 +25,8 @@ yarn-error.log*
 
 # Vendor source copied from ../rsvim
 /vendor
+# Generated typedoc APIs
+/docs/api/reference
 
 *.svg.bkp
 
