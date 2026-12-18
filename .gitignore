@@ -23,8 +23,8 @@ yarn-error.log*
 # Jetbrains
 .idea
 
-# Generated Typedocs
-typedoc
+# Vendor source copied from ../rsvim
+/vendor
 
 *.svg.bkp
 

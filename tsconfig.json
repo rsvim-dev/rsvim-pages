@@ -4,5 +4,6 @@
   "compilerOptions": {
     "baseUrl": ".",
     "ignoreDeprecations": "6.0"
-  }
+  },
+  "exclude": ["node_modules", "build", "vendor"]
 }

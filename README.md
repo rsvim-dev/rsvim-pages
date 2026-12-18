@@ -8,13 +8,14 @@ To setup local environment, please install below dependencies:
 2. Run `mise i` to install python, node and other npm cli tools.
 3. Run `npm i` to install npm dependencies, including docusaurus.
 
-### Sync API Documents
+### API Documents
 
-To sync API docs from `rsvim`, please follow below steps:
+API docs are generated from the `rsvim` TypeScript sources in `vendor/rsvim` by [docusaurus-plugin-typedoc](https://typedoc-plugin-markdown.org/plugins/docusaurus) on every `npm start` and `npm run build`, into the git-ignored `docs/api/reference` directory. To update the sources:
 
 1. Clone `rsvim` repo in the sibling directory under the same parent directory as _this_ repo.
-2. Run `npm i` in `rsvim` repo to install npm package dependencies.
-3. Run `just sync` in this repo to sync all API docs.
+2. Run `just sync` in this repo to copy the sources into `vendor/rsvim`, then commit them.
+
+TypeDoc options are configured in `docusaurus.config.ts`. Run `npm run docusaurus generate-typedoc` to generate the API docs only.
 
 ### Development
 

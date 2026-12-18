@@ -1,20 +1,12 @@
-import_meta := "00__web/classes/ImportMeta.md"
-
 # List available recipes.
 default:
     @just --list
 
-# Sync API docs from the sibling rsvim repository.
+# Copy Rsvim TypeScript APIs from the sibling rsvim repository into vendor/rsvim.
+# API docs are generated from them by docusaurus-plugin-typedoc on start/build.
 sync:
     @test -d ../rsvim/src || { echo "Missing Rsvim sources: ../rsvim/src" >&2; exit 1; }
-    rm -rf typedoc
-    npm run typedoc
-    test -d typedoc/00__web
-    test -d typedoc/01__rsvim
-
-    # Preserve the hand-written ImportMeta page before replacing the API docs.
-    cp "docs/api/{{import_meta}}" "typedoc/{{import_meta}}"
-    rm -rf docs/api/00__web docs/api/01__rsvim
-    cp -R typedoc/00__web typedoc/01__rsvim docs/api/
-
-    git status
+    rm -rf vendor/rsvim
+    mkdir -p vendor/rsvim/src
+    cp ../rsvim/src/*.ts vendor/rsvim/src/
+    cp ../rsvim/tsconfig.json vendor/rsvim/
