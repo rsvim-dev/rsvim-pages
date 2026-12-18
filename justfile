@@ -1,3 +1,5 @@
+alias s := sync
+
 # List available recipes.
 default:
     @just --list
