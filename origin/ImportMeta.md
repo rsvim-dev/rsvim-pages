@@ -1,4 +1,9 @@
-# ImportMeta
+---
+slug: /api/ImportMeta
+custom_edit_url: https://github.com/rsvim-dev/rsvim-pages/tree/main/origin/ImportMeta.md
+---
+
+# import.meta
 
 Rsvim provides meta properties on `import.meta`.
 

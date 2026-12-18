@@ -26,7 +26,7 @@ export default function SiteDocItem(props: Props) {
   const { content: Content } = props;
   const content = useMemo(() => {
     const { id } = Content.metadata;
-    if (!id.startsWith("api/reference/") && id !== "api/ImportMeta") {
+    if (!id.startsWith("api/reference/")) {
       return Content;
     }
 
