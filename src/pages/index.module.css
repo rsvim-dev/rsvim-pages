@@ -4,28 +4,40 @@
  */
 
 .heroBanner {
-  padding: 4rem 0;
+  padding: 4rem 0 2rem;
   text-align: center;
   position: relative;
   overflow: hidden;
 }
 
-@media screen and (max-width: 996px) {
-  .heroBanner {
-    padding: 2rem;
-  }
+.heroBanner img {
+  vertical-align: middle;
+}
+
+.heroBanner p {
+  font-size: clamp(1.25rem, 3vw, 1.5rem);
+  text-wrap: balance;
+  margin-bottom: 1.75rem;
 }
 
 .buttons {
+  --ifm-button-border-radius: 2rem;
+  --ifm-button-font-weight: 600;
+  --ifm-button-padding-horizontal: 1.25rem;
+  --ifm-button-padding-vertical: 0.5625rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 1em;
+  gap: 0.75rem;
 }
 
 .buttons a {
-  flex: 1 1 0;
-  min-width: 0;
-  max-width: 12rem;
+  --ifm-button-size-multiplier: 1;
+}
+
+@media screen and (max-width: 996px) {
+  .heroBanner {
+    padding: 2rem 0 1rem;
+  }
 }
