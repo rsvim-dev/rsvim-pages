@@ -40,6 +40,7 @@ const config: Config = {
       {
         docs: {
           sidebarPath: "./sidebars.ts",
+          docItemComponent: "@site/src/components/DocItem",
           exclude: [
             // Docusaurus defaults.
             "**/_*.{js,jsx,ts,tsx,md,mdx}",
@@ -131,7 +132,7 @@ const config: Config = {
       "https://raw.githubusercontent.com/rsvim-dev/assets/main/logo/RSVIM-logo.png",
     tableOfContents: {
       minHeadingLevel: 2,
-      maxHeadingLevel: 6,
+      maxHeadingLevel: 4,
     },
     docs: {
       sidebar: {
