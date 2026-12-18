@@ -20,13 +20,7 @@ jobs:
           node-version: current
           cache: npm
 
-      - uses: extractions/setup-just@v4
-
       - name: Install dependencies
         run: npm install
-      - name: Sync rsvim sources
-        run: |
-          git clone --depth 1 https://github.com/rsvim-dev/rsvim.git ../rsvim
-          just sync
       - name: Test build website
         run: npm run build

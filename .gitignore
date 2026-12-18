@@ -23,11 +23,6 @@ yarn-error.log*
 # Jetbrains
 .idea
 
-# Vendor source copied from ../rsvim
-/vendor
-# Generated typedoc APIs
-/docs/api/reference
-
 *.svg.bkp
 
 # Cloudflare Pages
