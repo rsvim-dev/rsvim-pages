@@ -23,9 +23,6 @@ yarn-error.log*
 # Jetbrains
 .idea
 
-# Generated Typedocs
-typedoc
-
 *.svg.bkp
 
 # Cloudflare Pages

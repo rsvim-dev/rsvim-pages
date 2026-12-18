@@ -21,7 +21,7 @@ For the complete built-in API reference, see [MDN | Standard built-in objects - 
 
 In addition to ECMAScript, most JavaScript runtimes implement a large number of Web Platform APIs, including browsers such as Chrome and Firefox and server-side runtimes such as Node.js and Deno. See [MDN | Web APIs](https://developer.mozilla.org/en-US/docs/Web/API) for the full list of Web Platform APIs and interfaces. The [WinterTC](https://wintertc.org/) technical committee (Ecma TC55) publishes the [Minimum common web API](https://min-common-api.proposal.wintertc.org/) standard, which defines a common subset of Web Platform APIs for JavaScript runtimes to implement for interoperability with the web.
 
-Rsvim implements a subset of the Minimum common web API. Currently supported APIs include `TextEncoder`, `TextDecoder`, timers, `queueMicrotask`, and `reportError`. See the [Web API](00__web/README.md) reference for the complete list. Web Platform APIs are host-provided APIs exposed on the global object (`globalThis`).
+Rsvim implements a subset of the Minimum common web API. Currently supported APIs include `TextEncoder`, `TextDecoder`, timers, `queueMicrotask`, and `reportError`. See the [Web API](reference/00__web/index.md) reference for the complete list. Web Platform APIs are host-provided APIs exposed on the global object (`globalThis`).
 
 ## 3. Rsvim APIs
 
@@ -29,11 +29,11 @@ Like Node.js and Deno, Rsvim provides a set of APIs that let scripts interact wi
 
 ### 3.1. Editor APIs
 
-Editor APIs control the text editor itself, including buffers, commands, options, and syntax highlighting. Access them through the global [`Rsvim`](rsvim/namespaces/Rsvim) object, similar to the [`vim`](https://neovim.io/doc/user/lua.html#Lua) Lua global namespace in Neovim.
+Editor APIs control the text editor itself, including buffers, commands, options, and syntax highlighting. Access them through the global [`Rsvim`](reference/01__rsvim.md) object, similar to the [`vim`](https://neovim.io/doc/user/lua.html#Lua) Lua global namespace in Neovim.
 
 ### 3.2. General APIs
 
-General APIs are similar to a standard library in other programming languages. They provide supporting functionality such as file system access and child process management through the same global [`Rsvim`](rsvim/namespaces/Rsvim) object. Browser-only APIs, such as DOM APIs, are not provided. The shared Web Platform APIs are documented above in [Web Platform APIs](#2-web-apis).
+General APIs are similar to a standard library in other programming languages. They provide supporting functionality such as file system access and child process management through the same global [`Rsvim`](reference/01__rsvim.md) object. Browser-only APIs, such as DOM APIs, are not provided. The shared Web Platform APIs are documented above in [Web Platform APIs](#2-web-apis).
 
 :::warning
 Rsvim exposes its Rust-implemented APIs to JavaScript through the `__InternalRsvimGlobalObject` global object. Do not use `__InternalRsvimGlobalObject` directly. The `Rsvim` global object is a thin wrapper around it.
