@@ -11,40 +11,8 @@ The [globalThis](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Glo
 
 ## Namespaces
 
-<table>
-<thead>
-<tr>
-<th>Namespace</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-
-[TextDecoder](namespaces/TextDecoder.md)
-
-</td>
-<td>
-
-&hyphen;
-
-</td>
-</tr>
-<tr>
-<td>
-
-[TextEncoder](namespaces/TextEncoder.md)
-
-</td>
-<td>
-
-&hyphen;
-
-</td>
-</tr>
-</tbody>
-</table>
+- [TextDecoder](namespaces/TextDecoder.md)
+- [TextEncoder](namespaces/TextEncoder.md)
 
 ## Classes
 

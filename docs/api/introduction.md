@@ -29,11 +29,11 @@ Like Node.js and Deno, Rsvim provides a set of APIs that let scripts interact wi
 
 ### 3.1. Editor APIs
 
-Editor APIs control the text editor itself, including buffers, commands, options, and syntax highlighting. Access them through the global [`Rsvim`](reference/01__rsvim.md) object, similar to the [`vim`](https://neovim.io/doc/user/lua.html#Lua) Lua global namespace in Neovim.
+Editor APIs control the text editor itself, including buffers, commands, options, and syntax highlighting. Access them through the global [`Rsvim`](reference/01__rsvim/index.md) object, similar to the [`vim`](https://neovim.io/doc/user/lua.html#Lua) Lua global namespace in Neovim.
 
 ### 3.2. General APIs
 
-General APIs are similar to a standard library in other programming languages. They provide supporting functionality such as file system access and child process management through the same global [`Rsvim`](reference/01__rsvim.md) object. Browser-only APIs, such as DOM APIs, are not provided. The shared Web Platform APIs are documented above in [Web Platform APIs](#2-web-apis).
+General APIs are similar to a standard library in other programming languages. They provide supporting functionality such as file system access and child process management through the same global [`Rsvim`](reference/01__rsvim/index.md) object. Browser-only APIs, such as DOM APIs, are not provided. The shared Web Platform APIs are documented above in [Web Platform APIs](#2-web-apis).
 
 :::warning
 Rsvim exposes its Rust-implemented APIs to JavaScript through the `__InternalRsvimGlobalObject` global object. Do not use `__InternalRsvimGlobalObject` directly. The `Rsvim` global object is a thin wrapper around it.

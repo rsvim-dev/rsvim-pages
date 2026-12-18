@@ -1,7 +1,7 @@
 {
   // "typedoc" options
   "name": "Rsvim",
-  "entryPoints": ["../rsvim/src/*.ts"],
+  "entryPoints": ["../rsvim/src/00__web.ts", "../rsvim/src/01__rsvim.ts"],
   "tsconfig": "../rsvim/tsconfig.json",
   "out": "./docs/api/reference",
   "readme": "none",
@@ -17,10 +17,10 @@
     "typedoc-plugin-mdn-links",
   ],
   // "typedoc-plugin-markdown" options
-  // One page per module, e.g. `Rsvim.buf` is `buf.md`.
+  // One page per module and namespace, e.g. 01__rsvim/namespaces/buf.md.
   "router": "module",
   "hidePageTitle": true,
-  "indexFormat": "htmlTable",
+  "indexFormat": "list",
   "parametersFormat": "htmlTable",
   "interfacePropertiesFormat": "htmlTable",
   "classPropertiesFormat": "htmlTable",

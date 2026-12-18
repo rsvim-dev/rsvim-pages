@@ -5,154 +5,76 @@ custom_edit_url: https://github.com/rsvim-dev/rsvim-pages/tree/main/origin/Impor
 
 # import.meta
 
-Rsvim provides meta properties on `import.meta`.
+Each ES module has its own `import.meta` object. Use it to locate the current file, check whether it is the configuration entry point, or resolve another module's URL.
 
-## Accessors
+You can use `import.meta` in `rsvim.js` and the modules it imports. The `:js` command runs JavaScript as a script, so using `import.meta` there raises a `SyntaxError`.
+
+## Properties \{#accessors\}
+
+Suppose `/home/alice/.rsvim/rsvim.js` imports `./utils/my%20theme.js?mode=dark#colors`. Inside `utils/my theme.js`, you can inspect all four properties.
+
+```javascript
+Rsvim.cmd.echo(import.meta.url);
+// file:///home/alice/.rsvim/utils/my%20theme.js?mode=dark#colors
+
+Rsvim.cmd.echo(import.meta.filename);
+// /home/alice/.rsvim/utils/my theme.js
+
+Rsvim.cmd.echo(import.meta.dirname);
+// /home/alice/.rsvim/utils
+
+Rsvim.cmd.echo(String(import.meta.main));
+// false
+```
 
 ### url
 
-#### Get Signature
-
-```ts
-get url(): string;
-```
-
-A string representation of fully qualified module URL. When the module is loaded locally, the value will be a file URL, e.g. `file:///path/module.js`.
-
-:::tip
-Rsvim doesn't support remote modules (at least for now), thus all modules are locally loaded from file system.
-:::
-
-##### Example
-
-```javascript
-// Get the url of current script file.
-const value = import.meta.url;
-const url = new URL(import.meta.url);
-if (url.protocol === "file:") {
-  Rsvim.cmd.echo("this module was loaded locally");
-}
-```
-
-##### Returns
-
-`string`
+`import.meta.url` (`string`) is the absolute `file:` URL of the current module. It preserves the query string and fragment. Rsvim caches modules by URL, so changing either part creates a separate module instance for the same file.
 
 ### filename
 
-#### Get Signature
+`import.meta.filename` (`string`) is the absolute path to the module file in the operating system's native format. Rsvim decodes URL escapes such as `%20` and omits the query string and fragment.
 
-```ts
-get filename(): string;
-```
-
-The absolute file path of current module. This property is only provided for local loaded modules, i.e. using `file://` URLs.
-
-##### Example
-
-```javascript
-// Unix
-Rsvim.cmd.echo(import.meta.filename); //    /home/alice/.rsvim.js
-// Windows
-Rsvim.cmd.echo(import.meta.filename); //    C:\Users\alice\.rsvim.js
-```
-
-##### Returns
-
-`string | undefined`
+On Windows, for example, `file:///C:/Users/alice/.rsvim/rsvim.js` becomes `C:\Users\alice\.rsvim\rsvim.js`.
 
 ### dirname
 
-#### Get Signature
-
-```ts
-get dirname(): string;
-```
-
-The absolute file path of the directory that containing current module. This property is only provided for local loaded modules, i.e. using `file://` URLs.
-
-##### Example
-
-```javascript
-// Unix
-Rsvim.cmd.echo(import.meta.dirname); //    /home/alice
-// Windows
-Rsvim.cmd.echo(import.meta.dirname); //    C:\Users\alice
-```
-
-##### Returns
-
-`string | undefined`
+`import.meta.dirname` (`string`) is the absolute path to the directory containing the module file. If your configuration entry is a symbolic link, Rsvim uses the target file's directory for `dirname` and relative imports.
 
 ### main
 
-#### Get Signature
-
-```ts
-get main(): boolean;
-```
-
-Whether current module is the main module that was called when starting Rsvim, i.e. the config entry point of Rsvim. See [Configuration](/docs/manual/configuration).
-
-##### Example
-
-```javascript
-const isMain = import.meta.main;
-```
-
-##### Returns
-
-`boolean`
+`import.meta.main` (`boolean`) is `true` in the configuration entry point that Rsvim loads at startup and `false` in imported modules. See [Configuration](/docs/manual/configuration).
 
 ## Methods
 
 ### resolve()
 
 ```ts
-resolve(specifier): string;
+resolve(specifier: string): string;
 ```
 
-Resolves the URL for a specifier as if it would be imported using `import(specifier)`.
+`import.meta.resolve()` synchronously returns an absolute `file:` URL string without loading or evaluating the module.
 
 #### Parameters
 
-<table>
-<thead>
-<tr>
-<th>Parameter</th>
-<th>Type</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
+`specifier` is required. Rsvim converts the argument to a string before resolving it. For example, passing `undefined` looks up a package named `"undefined"`.
 
-`specifier`
-
-</td>
-<td>
-
-`string`
-
-</td>
-<td>
-
-The specifier to be resolved.
-
-</td>
-</tr>
-</tbody>
-</table>
-
-#### Returns
-
-`string`
-
-It returns a resolved URL by the specifier.
+- Relative paths such as `./theme.js` and `../utils.js` resolve from the current module's directory.
+- Absolute paths and `file:` URLs identify local files directly.
+- Package names such as `my-plugin` and aliases such as `#theme` use Rsvim's package resolver, including the `exports` and `imports` fields in `package.json`.
 
 #### Example
 
+From `/home/alice/.rsvim/rsvim.js`, you can resolve a relative path even if the file is missing.
+
 ```javascript
-const url = import.meta.resolve("./utils/echo.js");
+const url = import.meta.resolve("./utils/my theme.js?mode=dark#colors");
+Rsvim.cmd.echo(url);
+// file:///home/alice/.rsvim/utils/my%20theme.js?mode=dark#colors
 ```
+
+Calling `import(url)` loads the module. If the file is missing, the promise rejects.
+
+#### Throws
+
+`import.meta.resolve()` throws a `TypeError` if you omit `specifier` or resolution fails. Common causes include an unknown package, an unsupported URL scheme such as `https:`, or an encoded path separator such as `%2F` in a file URL.

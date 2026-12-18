@@ -65,26 +65,7 @@ const config: Config = {
                 if (item.label === "namespaces") return inline(item.items);
                 return [{ ...item, items: inline(item.items) }];
               });
-            const items = inline(await defaultSidebarItemsGenerator(args));
-
-            // TypeDoc generates one page per module, put the `Rsvim.*`
-            // modules (`buf.md`, `cmd.md`, ...) under the "Rsvim API" page
-            // (`01__rsvim.md`). Web API is a category, it stays as it is.
-            const rsvim = args.docs.find(
-              (doc) => doc.id === "api/reference/rsvim",
-            );
-            if (args.item.dirName !== "api/reference" || !rsvim) return items;
-            return [
-              {
-                type: "category",
-                label: rsvim.title,
-                link: { type: "doc", id: rsvim.id },
-                items: items.filter(
-                  (item) => item.type === "doc" && item.id !== rsvim.id,
-                ),
-              },
-              ...items.filter((item) => item.type !== "doc"),
-            ];
+            return inline(await defaultSidebarItemsGenerator(args));
           },
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
