@@ -180,6 +180,10 @@ code {
   padding-block: 0.25rem;
 }
 
+html.docs-wrapper {
+  --doc-sidebar-width: clamp(240px, 18vw, 280px);
+}
+
 .theme-doc-version-banner {
   --ifm-alert-padding-vertical: 0.75rem;
   --ifm-alert-shadow: none;
