@@ -64,7 +64,11 @@ code {
 }
 
 .theme-doc-markdown li {
-  line-height: 1.75;
+  line-height: 1.5;
+}
+
+.theme-doc-markdown strong {
+  font-weight: 600;
 }
 
 .theme-doc-markdown :is(p, li, td) a {
@@ -155,6 +159,25 @@ code {
   svg path[stroke="black"] {
     stroke: #fff;
   }
+}
+
+.navbar__title {
+  font-weight: 600;
+}
+
+.navbar__link,
+.menu__link,
+.table-of-contents {
+  font-size: 0.875rem;
+}
+
+.menu__link,
+.table-of-contents {
+  line-height: calc(24 / 14);
+}
+
+.menu__link {
+  padding-block: 0.25rem;
 }
 
 .theme-doc-version-banner {
