@@ -1,5 +1,5 @@
 import { themes as prismThemes } from "prism-react-renderer";
-import type { Config, DefaultParseFrontMatter } from "@docusaurus/types";
+import type { Config } from "@docusaurus/types";
 import type * as Preset from "@docusaurus/preset-classic";
 
 const config: Config = {
@@ -40,9 +40,40 @@ const config: Config = {
       {
         docs: {
           sidebarPath: "./sidebars.ts",
+          docItemComponent: "@site/src/components/DocItem",
+          exclude: [
+            // Docusaurus defaults.
+            "**/_*.{js,jsx,ts,tsx,md,mdx}",
+            "**/_*/**",
+            "**/*.test.{js,jsx,ts,tsx}",
+            "**/__tests__/**",
+            // TypeDoc's index of all modules, it duplicates "api/introduction".
+            "api/reference/index.md",
+          ],
+          async sidebarItemsGenerator({
+            defaultSidebarItemsGenerator,
+            ...args
+          }) {
+            type Items = Awaited<
+              ReturnType<typeof defaultSidebarItemsGenerator>
+            >;
+            // TypeDoc puts namespace pages in a "namespaces" folder, e.g. the
+            // `TextEncoder` namespace in Web API. Inline them into the parent.
+            const inline = (items: Items): Items =>
+              items.flatMap((item) => {
+                if (item.type !== "category") return [item];
+                if (item.label === "namespaces") return inline(item.items);
+                return [{ ...item, items: inline(item.items) }];
+              });
+            return inline(await defaultSidebarItemsGenerator(args));
+          },
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
-          editUrl: "https://github.com/rsvim-dev/rsvim-pages/tree/main/",
+          // Generated API docs are edited in the rsvim repo, skip their edit links.
+          editUrl: ({ versionDocsDirPath, docPath }) =>
+            docPath.startsWith("api/reference/")
+              ? undefined
+              : `https://github.com/rsvim-dev/rsvim-pages/tree/main/${versionDocsDirPath}/${docPath}`,
         },
         theme: {
           customCss: "./src/css/custom.css",
@@ -82,7 +113,7 @@ const config: Config = {
       "https://raw.githubusercontent.com/rsvim-dev/assets/main/logo/RSVIM-logo.png",
     tableOfContents: {
       minHeadingLevel: 2,
-      maxHeadingLevel: 6,
+      maxHeadingLevel: 4,
     },
     docs: {
       sidebar: {
@@ -173,42 +204,6 @@ const config: Config = {
     hooks: {
       onBrokenMarkdownLinks: "warn",
       onBrokenMarkdownImages: "warn",
-    },
-    // Add front matters for generated typedoc APIs.
-    parseFrontMatter: async (params: {
-      filePath: string;
-      fileContent: string;
-      defaultParseFrontMatter: DefaultParseFrontMatter;
-    }) => {
-      // console.log(`params.filePath:${params.filePath}`);
-      const result = await params.defaultParseFrontMatter(params);
-
-      const PathSuffixes = {
-        "Rsvim/README.md": "Rsvim",
-        "Rsvim/namespaces/buf/README.md": "buf",
-        "Rsvim/namespaces/cmd/README.md": "cmd",
-        "Rsvim/namespaces/fs/README.md": "fs",
-        "Rsvim/namespaces/opt/README.md": "opt",
-        "Rsvim/namespaces/process/README.md": "process",
-        "Rsvim/namespaces/syn/README.md": "syn",
-        "TextEncoder/README.md": "TextEncoder",
-        "TextDecoder/README.md": "TextDecoder",
-      };
-
-      // Set frontmatter by path suffix
-      // Normalize Windows path separators so the "/" suffixes match.
-      const filePath = params.filePath.replaceAll("\\", "/");
-      for (const [suffix, title] of Object.entries(PathSuffixes)) {
-        if (filePath.endsWith(suffix)) {
-          result.frontMatter = {
-            title: title,
-          };
-          break;
-        }
-      }
-
-      // console.log(result);
-      return result;
     },
   },
 };

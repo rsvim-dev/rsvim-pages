@@ -31,6 +31,10 @@ code {
   letter-spacing: -0.02em;
 }
 
+.theme-doc-markdown h1:first-child {
+  margin-bottom: 1rem;
+}
+
 .markdown h2 {
   margin: 3rem 0 1rem;
   padding-top: 1.5rem;
@@ -57,6 +61,24 @@ code {
 .markdown p {
   margin: 1rem 0;
   line-height: 1.75;
+}
+
+.theme-doc-markdown li {
+  line-height: 1.5;
+}
+
+.theme-doc-markdown strong {
+  font-weight: 600;
+}
+
+.theme-doc-markdown :is(p, li, td) a {
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.theme-doc-markdown :not(pre) > code {
+  border: 0;
 }
 
 .markdown ul,
@@ -137,6 +159,48 @@ code {
   svg path[stroke="black"] {
     stroke: #fff;
   }
+}
+
+.navbar__title {
+  font-weight: 600;
+}
+
+.navbar__link,
+.menu__link,
+.table-of-contents {
+  font-size: 0.875rem;
+}
+
+.menu__link,
+.table-of-contents {
+  line-height: calc(24 / 14);
+}
+
+.menu__link {
+  padding-block: 0.25rem;
+}
+
+html.docs-wrapper {
+  --doc-sidebar-width: clamp(240px, 18vw, 280px);
+}
+
+.theme-doc-version-banner {
+  --ifm-alert-padding-vertical: 0.75rem;
+  --ifm-alert-shadow: none;
+  font-size: 0.875rem;
+}
+
+.theme-doc-breadcrumbs {
+  --ifm-breadcrumb-padding-horizontal: 0.5rem;
+  display: inline-block;
+  margin-inline-end: 0.75rem;
+}
+
+.theme-doc-version-badge {
+  --ifm-badge-background-color: var(--ifm-code-background);
+  color: var(--ifm-color-content-secondary);
+  font-weight: 500;
+  margin-bottom: 1rem;
 }
 
 .header-github-link::before {
