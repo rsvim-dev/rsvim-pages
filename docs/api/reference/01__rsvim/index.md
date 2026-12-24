@@ -18,6 +18,7 @@ if (bufId !== undefined) {
 
 - [buf](namespaces/buf.md)
 - [cmd](namespaces/cmd.md)
+- [events](namespaces/events.md)
 - [fs](namespaces/fs.md)
 - [opt](namespaces/opt.md)
 - [process](namespaces/process.md)
